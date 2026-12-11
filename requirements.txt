@@ -1,0 +1,12 @@
+gradio>=5.0,<6
+transformers>=4.56.0
+accelerate>=0.34.0
+torch
+torchvision
+pillow
+pandas
+numpy
+matplotlib
+huggingface_hub
+# optional, only for USE_4BIT=1 (NVIDIA GPUs):
+# bitsandbytes

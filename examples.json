@@ -1,0 +1,69 @@
+{
+  "intro": "The same two patients are run through three approaches (zero-shot, STaR, VC-STaR) so differences in reasoning can be compared on identical data. Scores come from an automated GPT-4o judge using a 1-5 rubric, not from an ophthalmologist.",
+  "patients": [
+    {
+      "id": "data_0325",
+      "title": "Patient 1: Progression case (data_0325)",
+      "age": 49.8,
+      "sex": "Female",
+      "race": "White",
+      "ethnicity": "Non-Hispanic",
+      "vf_summary": "Mean TD: -12.81 dB | Min TD: -31.00 dB",
+      "ground_truth": "progression",
+      "rnflt": "examples/p1_rnflt.png",
+      "bscan": "examples/p1_bscan.png",
+      "techniques": [
+        {
+          "name": "Zero-shot (no fine-tuning)",
+          "text": "The combination of significant visual field loss, particularly in the superior and inferior quadrants, and the presence of risk factors such as age and female sex suggests a higher risk of glaucoma progression. The RNFLT map shows some subtle thinning, which could be a sign of early glaucomatous damage.",
+          "prediction": "progression",
+          "scores": {"Clinical correctness": 4, "Evidence grounding": 4, "Logical coherence": 4, "Completeness": 4, "Unsupported claims": 1}
+        },
+        {
+          "name": "STaR",
+          "text": "The combination of significant RNFL thinning on OCT, a progressive visual field loss pattern, and the patient's age and sex suggests a high risk of glaucoma progression. The visual field loss is primarily in the peripheral vision, which is characteristic of glaucoma.",
+          "prediction": "progression",
+          "scores": {"Clinical correctness": 4, "Evidence grounding": 3, "Logical coherence": 4, "Completeness": 4, "Unsupported claims": 1}
+        },
+        {
+          "name": "VC-STaR",
+          "text": "The combination of significant RNFL thinning on OCT, a pattern of visual field loss primarily in the superior and inferior quadrants, and the patient's age and sex strongly suggests a diagnosis of glaucoma. The visual field loss is more pronounced in the temporal regions, which is a common finding in glaucoma.",
+          "prediction": "progression",
+          "scores": {"Clinical correctness": 4, "Evidence grounding": 3, "Logical coherence": 4, "Completeness": 4, "Unsupported claims": 1}
+        }
+      ]
+    },
+    {
+      "id": "data_0301",
+      "title": "Patient 2: No-progression case (data_0301)",
+      "age": 41.1,
+      "sex": "Male",
+      "race": "Black or African American",
+      "ethnicity": "Non-Hispanic",
+      "vf_summary": "Mean TD: -0.52 dB | Min TD: -3.00 dB",
+      "ground_truth": "no_progression",
+      "rnflt": "examples/p2_rnflt.png",
+      "bscan": "examples/p2_bscan.png",
+      "techniques": [
+        {
+          "name": "Zero-shot (no fine-tuning)",
+          "text": "The patient's visual field loss is mild to moderate, and the RNFLT and B-scan findings are unremarkable. While the patient is of African American ethnicity, which is a risk factor for glaucoma, the current visual field data does not indicate a high risk of progression.",
+          "prediction": "no_progression",
+          "scores": {"Clinical correctness": 4, "Evidence grounding": 4, "Logical coherence": 5, "Completeness": 5, "Unsupported claims": 1}
+        },
+        {
+          "name": "STaR",
+          "text": "The patient's visual field data shows some early signs of glaucomatous damage, particularly in the superior and inferior temporal fields. The RNFLT map is reassuring, as it does not show significant RNFL thinning. The B-scan is normal. The patient's age and ethnicity are risk factors for glaucoma progression.",
+          "prediction": "no_progression",
+          "scores": {"Clinical correctness": 4, "Evidence grounding": 4, "Logical coherence": 4, "Completeness": 5, "Unsupported claims": 1}
+        },
+        {
+          "name": "VC-STaR",
+          "text": "The patient's visual field data shows mild peripheral vision loss, which is consistent with early glaucoma. However, the lack of significant progression in the visual field, combined with the normal appearance of the optic disc on the B-scan, suggests that the patient is not yet experiencing significant visual field loss. The RNFLT map also supports this conclusion, as it shows no signs of RNFL thinning. The patient's age and race are risk factors for glaucoma, but the current findings do not indicate a high risk of progression.",
+          "prediction": "no_progression",
+          "scores": {"Clinical correctness": 5, "Evidence grounding": 4, "Logical coherence": 5, "Completeness": 5, "Unsupported claims": 0}
+        }
+      ]
+    }
+  ]
+}
