@@ -1,14 +1,3 @@
----
-title: Ocular Scan Companion
-emoji: 👁️
-colorFrom: teal
-colorTo: gray
-sdk: gradio
-sdk_version: 5.50.0
-app_file: app.py
-pinned: false
----
-
 # Ocular Scan Companion
 
 A Gradio web app for asking Google's open-source **MedGemma** vision-language model about
