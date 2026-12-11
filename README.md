@@ -52,7 +52,7 @@ python app.py                                         # open http://localhost:78
 | `HF_TOKEN` | Hugging Face token with access to MedGemma |
 | `MEDGEMMA_MODEL_ID` | checkpoint to load (default `google/medgemma-4b-it`) |
 | `USE_4BIT=1` | 4-bit loading to save memory (needs `bitsandbytes`, NVIDIA GPU; slower per token) |
-| `DTYPE=fp16` or `bf16` | numeric precision; auto-picked (fp16 on T4, bf16 on newer GPUs) |
+| `DTYPE=fp16` or `bf16` | numeric precision (default bf16; fp16 can give empty answers with Gemma-family models) |
 | `MEDGEMMA_MOCK=1` | preview the interface with no model or GPU |
 | `SHARE=1` | create a public `gradio.live` link |
 | `APP_PASSWORD`, `APP_USER` | password-protect the app (user defaults to `clinician`) |
@@ -60,7 +60,7 @@ python app.py                                         # open http://localhost:78
 
 ### Performance notes
 - The model needs about 9 GB of GPU memory in 16-bit; CPU works but is very slow.
-- On a Colab T4, an answer can take minutes. Shorter answers (lower the length slider), 16-bit instead of 4-bit, and a faster GPU (L4/A100) all help.
+- On a Colab T4 (bf16 is emulated), an answer can take minutes. Shorter answers (lower the length slider), 16-bit instead of 4-bit, and a faster GPU (L4/A100) all help.
 
 ## 4. Visual field formats
 - One row with columns `TD_1 ... TD_52` (see `vf_template.csv`)
