@@ -19,6 +19,21 @@ glaucoma data: optic nerve OCT B-scan, RNFLT map, 52-point visual field (total d
 - **Example workflow:** two sample patients comparing zero-shot, STaR and VC-STaR reasoning, with automated-judge scores (GPT-4o, 1-5 rubric; not ophthalmologist-graded).
 - **Export:** optional patient info, then one ZIP with images, VF CSV and grid, patient JSON and the conversation.
 
+## Tech stack
+
+<p>
+<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" height="26">
+<img src="https://img.shields.io/badge/Gradio-F97316?style=for-the-badge&logoColor=white" height="26">
+<img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" height="26">
+<img src="https://img.shields.io/badge/Hugging%20Face%20Transformers-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" height="26">
+<img src="https://img.shields.io/badge/MedGemma-4285F4?style=for-the-badge&logo=google&logoColor=white" height="26">
+<img src="https://img.shields.io/badge/bitsandbytes-76B900?style=for-the-badge&logo=nvidia&logoColor=white" height="26">
+<img src="https://img.shields.io/badge/Google%20Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white" height="26">
+<img src="https://img.shields.io/badge/Hugging%20Face%20Spaces-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" height="26">
+</p>
+
+The interface is built with Gradio and streams answers from MedGemma-4B-it (loaded with Transformers and PyTorch, with optional 4-bit quantization via bitsandbytes). It runs on a Colab T4 GPU, locally, or on a Hugging Face Space.
+
 ## Repository contents
 | File | Purpose |
 |---|---|
