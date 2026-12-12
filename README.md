@@ -96,4 +96,4 @@ Different order? Edit `VF_ROWS_OD` in `app.py`.
 
 ## Credits
 Model: [MedGemma](https://huggingface.co/google/medgemma-4b-it) by Google (subject to its terms of use).
-Example outputs and judge methodology: from the supplied research PDF (add author/lab credit here).
+Example outputs and judge methodology: from the supplied research PDF.
